@@ -1,0 +1,27 @@
+# Dependencies and build output
+node_modules/
+.next/
+dist/
+build/
+coverage/
+.vercel/
+*.tsbuildinfo
+
+# Environment and secrets: never commit
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Private business packs and customer data: never commit
+packs/private/
+*.private.json
+
+# Logs, tests, editors, OS
+*.log
+test-results/
+playwright-report/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
