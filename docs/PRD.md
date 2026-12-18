@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| **Version** | 3.1 (3.1 moved this file to the product repository and separated the first business's profile; 3.0 made the product reusable and headless, §4A; 2.2 added learner resources, §9.19; 2.1 added setup and data import, §9.18) |
-| **Status** | Proposed. Items marked **[DECISION]** or **[GATE]** need approval before the affected work starts. |
+| **Version** | 3.2 (3.2 recorded the requester's approval of D-2, D-3, D-4, D-17, D-20 and D-22; 3.1 moved this file to the product repository and separated the first business's profile; 3.0 made the product reusable and headless, §4A; 2.2 added learner resources, §9.19; 2.1 added setup and data import, §9.18) |
+| **Status** | Proposed. Items marked **[DECISION]** or **[GATE]** need approval before the affected work starts. Approved decisions are marked in §22.3. |
 | **Scope** | One codebase. One private deployment per business. Each business is configured, not coded. Built first for India (INR, Asia/Kolkata). |
 | **First business** | Apexoria Learning. Its profile and its private business pack are kept in its own repository, not here. |
 | **Where this file lives** | The product repository, `Cohort-Management-System`. No business's confidential material belongs in this repository. |
@@ -850,7 +850,7 @@ Lifecycle:
 | **Cloud telephony** (Phase 3) | Click-to-call, call logs | Provider and regulatory registration (**D-16**). Manual logging remains. |
 | **AI providers** (Phase 2–4) | Resource drafting first if D-25 is approved; then assistive and acting AI | Provider terms, data policy, budgets (**D-19**). |
 | **MCP clients** (Phase 3–4) | Operate the panel from an LLM client | Per-client verification; off until approved. |
-| **Error and uptime monitoring** | Alerts to the admin | Choose a provider in Phase 0. |
+| **Error and uptime monitoring** | Alerts to the admin | Sentry (D-22). Free plan until a business goes live. |
 
 Every inbound webhook is verified with the provider's signature on the original payload, answered quickly, stored, deduplicated and processed from the stored copy. Integration setup never asks anyone to paste secrets into chat or documents.
 
@@ -1113,9 +1113,9 @@ Conversion targets are set only after a baseline exists. Historical funnel goals
 | ID | Decision | Recommendation |
 |---|---|---|
 | D-1 | Default autonomy level per automation class | As proposed in §8; start new recipes at L2 for two weeks, then raise to L3. |
-| D-2 | Hosting plan and budget | Paid hosting and database plans for every production deployment. A free-tier deployment is acceptable only for the demo on fictional data. |
-| D-3 | Stack for the new repository | Next.js with TypeScript, Tailwind, shadcn/ui and Supabase on Vercel. Alternative: a single-page admin with a separate API service. |
-| D-4 | Job engine | Postgres job table with database scheduler; managed service as fallback. |
+| D-2 | Hosting plan and budget | **Approved 18 Dec 2026.** Free plans (Vercel Hobby, Supabase Free) for preview and the partner demo, on fictional data only. Paid hosting and database plans before any business goes live with real data. |
+| D-3 | Stack for the new repository | **Approved 18 Dec 2026.** Next.js with TypeScript, Tailwind, shadcn/ui and Supabase on Vercel. |
+| D-4 | Job engine | **Approved 18 Dec 2026.** Postgres job table with database scheduler; managed service as fallback. |
 | D-5 | WhatsApp number | Connect the existing number with coexistence; complete business verification first. |
 | D-6 | Email addresses and inbound routing | Send from a dedicated sending subdomain; receive on a separate subdomain; leave the current mailbox untouched; choose sender and reply addresses. |
 | D-7 | Outbound calling to purchased lists | Keep out of the platform until legal sign-off; then support only compliant, consent-recorded workflows. |
@@ -1128,12 +1128,12 @@ Conversion targets are set only after a baseline exists. Historical funnel goals
 | D-14 | First business: its existing website editor | Tracked in that business's profile. Product side: content collections and the content API arrive in Phase 2; the Git-based site connector stays optional. |
 | D-15 | Counsellor data limits | No export, rate monitoring, optional phone-number masking with click-to-call. Decide on masking. |
 | D-16 | Telephony provider | Decide in Phase 3 after D-7. |
-| D-17 | Owners, roles and second factor | Name two owners, assign roles, confirm second-factor policy. |
+| D-17 | Owners, roles and second factor | **Approved 18 Dec 2026.** Two named owners, both with the Owner (admin) role. Their names are entered at provisioning, not kept in this repository. Second factor as ACC-03. |
 | D-18 | Group approvals | In-app approval by every member of a group (for example all owners) for reserved decisions, or record an external approval. Recommendation: in-app. |
 | D-19 | AI providers and data policy | Decide before Phase 3; exclude finance, people and vault data by default. |
-| D-20 | Ownership and right to sell | Before offering the product outside Apexoria, confirm in writing who owns it, and check the partnership agreement's confidentiality and non-compete terms and your own employment terms. Recommendation: settle this before the partner demo, and keep Apexoria's scripts, templates and figures out of the product whatever the answer. |
+| D-20 | Ownership and right to sell | **Approved 18 Dec 2026.** Wishvesh Ujawane owns 100% of the product. Apexoria's scripts, templates and figures stay out of the product. |
 | D-21 | Daily digest channel | Email from Phase 1; WhatsApp when a template is approved. |
-| D-22 | Monitoring provider | Choose in Phase 0. |
+| D-22 | Monitoring provider | **Approved 18 Dec 2026.** Sentry for error tracking and one uptime monitor on the health endpoint, on the free Developer plan. Move to the Team plan before any business goes live, so alerts reach more than one person. |
 | D-23 | Import scope | Decide which sheets and files come in, how far back, the cut-off date, and who cleans the data first. Recommendation: all open leads, closed leads from the last 12 months, all enrolled students and their verified payments. |
 | D-24 | Old leads without recorded consent | Import them marked "consent not recorded"; allow one-to-one contact by the assigned counsellor where the person enquired; no automated promotional messages until consent is captured. Confirm with the legal adviser. |
 | D-25 | When AI drafting for resources arrives | You chose AI "later", but this feature needs it. Recommendation: make resource drafting the first AI feature, in Phase 2, limited to learner documents (no personal data, always human-approved). This needs the provider choice (D-19) before Phase 2. Alternative: ship library, branding, approval and sharing in Phase 2 and add AI drafting in Phase 3. |
