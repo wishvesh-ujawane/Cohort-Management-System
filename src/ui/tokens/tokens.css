@@ -1,0 +1,189 @@
+/*
+ * Design tokens. Values from DESIGN §4; change them there first.
+ *
+ * Primitives sit on :root and never become utilities. Semantic tokens sit in @theme, which
+ * clears Tailwind's defaults, so the only utility classes that exist are built from these tokens.
+ * Tailwind's namespaces prefix some names: spacing and sizes use --spacing-*, type uses --text-*,
+ * max widths use --container-*, tiers use --breakpoint-*.
+ */
+
+:root {
+  --grey-0: #ffffff;
+  --grey-50: #f9fafb;
+  --grey-100: #f1f4f6;
+  --grey-200: #e4e6e9;
+  --grey-300: #d2d4d7;
+  --grey-400: #a3a5a7;
+  --grey-500: #7e8082;
+  --grey-600: #616365;
+  --grey-700: #46484a;
+  --grey-800: #27292b;
+  --grey-900: #121416;
+  --grey-950: #060709;
+
+  --motion-duration-fast: 100ms;
+  --motion-duration-standard: 200ms;
+  --motion-duration-slow: 300ms;
+  --motion-duration-emphasis: 400ms;
+  --motion-duration-highlight: 1000ms;
+  --motion-duration-shimmer: 1500ms;
+  --motion-easing-enter: cubic-bezier(0, 0, 0, 1);
+  --motion-easing-exit: cubic-bezier(0.3, 0, 1, 1);
+  --motion-easing-move: cubic-bezier(0.2, 0, 0, 1);
+  --motion-easing-linear: linear;
+}
+
+@theme {
+  --*: initial;
+
+  /* Tiers (DESIGN §9.1): phone below 640 px */
+  --breakpoint-tablet: 40rem;
+  --breakpoint-desktop: 64rem;
+  --breakpoint-wide: 80rem;
+
+  /* Colour: surface, border, text (DESIGN §4.2) */
+  --color-surface-page: var(--grey-50);
+  --color-surface-raised: var(--grey-0);
+  --color-surface-overlay: var(--grey-0);
+  --color-surface-subtle: var(--grey-100);
+  --color-surface-inverse: var(--grey-900);
+  --color-border-default: var(--grey-200);
+  --color-border-strong: var(--grey-500);
+  --color-border-focus: var(--grey-900);
+  --color-border-focus-inverse: var(--grey-0);
+  --color-text-primary: var(--grey-900);
+  --color-text-secondary: var(--grey-700);
+  --color-text-muted: var(--grey-600);
+  --color-text-disabled: var(--grey-400);
+  --color-text-on-inverse: var(--grey-0);
+  --color-text-link: var(--color-accent-text);
+  --color-text-on-accent: var(--color-accent-on-accent);
+  --color-scrim: rgb(6 7 9 / 0.4);
+
+  /* Colour: accent, the neutral default identity. Replaced per deployment at request time (DESIGN §4.8). */
+  --color-accent-base: #1f3a56;
+  --color-accent-hover: #122d48;
+  --color-accent-pressed: #08233d;
+  --color-accent-subtle: #e6f2fe;
+  --color-accent-on-accent: #ffffff;
+  --color-accent-text: #1f3a56;
+
+  /* Colour: status, fixed in every deployment (DESIGN §4.2) */
+  --color-status-neutral-fg: #46484a;
+  --color-status-neutral-bg: #f1f4f6;
+  --color-status-neutral-border: #d2d4d7;
+  --color-status-in-progress-fg: #17559b;
+  --color-status-in-progress-bg: #ecf4fe;
+  --color-status-in-progress-border: #b7d4f9;
+  --color-status-confirmed-fg: #09672e;
+  --color-status-confirmed-bg: #eaf8ec;
+  --color-status-confirmed-border: #b6ddbd;
+  --color-status-needs-attention-fg: #774a00;
+  --color-status-needs-attention-bg: #fdf1e4;
+  --color-status-needs-attention-border: #ebcba7;
+  --color-status-failed-fg: #9b1f1d;
+  --color-status-failed-bg: #fef0ee;
+  --color-status-failed-border: #f6c3bc;
+  --color-status-unknown-fg: #46484a;
+  --color-status-unknown-bg: #ffffff;
+  --color-status-unknown-border: #7e8082;
+
+  /* Colour: data (DESIGN §4.2) */
+  --color-data-1: #0072b2;
+  --color-data-2: #b37903;
+  --color-data-3: #651675;
+  --color-data-4: #009a9a;
+  --color-data-5: #e26272;
+  --color-data-6: #005211;
+  --color-data-other: #616365;
+  --color-data-sequential-1: #dceaf9;
+  --color-data-sequential-2: #a9c8e8;
+  --color-data-sequential-3: #73a3d4;
+  --color-data-sequential-4: #3a7ebf;
+  --color-data-sequential-5: #005a9d;
+
+  /* Shimmer (DESIGN §6.6) */
+  --color-shimmer-base: var(--grey-200);
+  --color-shimmer-sweep: var(--grey-100);
+
+  /* Typography (DESIGN §4.3) */
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+
+  --text-page-title: 1.5rem;
+  --text-page-title--line-height: 2rem;
+  --text-page-title--font-weight: 600;
+  --text-section-title: 1.125rem;
+  --text-section-title--line-height: 1.5rem;
+  --text-section-title--font-weight: 600;
+  --text-subsection-title: 0.9375rem;
+  --text-subsection-title--line-height: 1.25rem;
+  --text-subsection-title--font-weight: 600;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.5rem;
+  --text-body--font-weight: 400;
+  --text-body-dense: 0.9375rem;
+  --text-body-dense--line-height: 1.25rem;
+  --text-body-dense--font-weight: 400;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.25rem;
+  --text-label--font-weight: 600;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.25rem;
+  --text-caption--font-weight: 400;
+  --text-numeric-display: 1.75rem;
+  --text-numeric-display--line-height: 2rem;
+  --text-numeric-display--font-weight: 600;
+  --text-mono: 0.875rem;
+  --text-mono--line-height: 1.25rem;
+  --text-mono--font-weight: 400;
+  --text-input-touch: 1rem;
+  --text-input-touch--line-height: 1.5rem;
+
+  /* Spacing scale, named by its pixel value (DESIGN §4.4). 2 is only for an icon and its text. */
+  --spacing-0: 0;
+  --spacing-2: 0.125rem;
+  --spacing-4: 0.25rem;
+  --spacing-8: 0.5rem;
+  --spacing-12: 0.75rem;
+  --spacing-16: 1rem;
+  --spacing-20: 1.25rem;
+  --spacing-24: 1.5rem;
+  --spacing-32: 2rem;
+  --spacing-40: 2.5rem;
+  --spacing-48: 3rem;
+  --spacing-64: 4rem;
+  --spacing-80: 5rem;
+
+  /* Sizes (DESIGN §4.4) */
+  --spacing-control-sm: 1.75rem;
+  --spacing-control-md: 2rem;
+  --spacing-control-lg: 2.5rem;
+  --spacing-control-touch: 2.75rem;
+  --spacing-row-compact: 2.25rem;
+  --spacing-row-comfortable: 2.75rem;
+  --spacing-row-touch: 3rem;
+  --spacing-icon-dense: 1rem;
+  --spacing-icon-control: 1.25rem;
+  --spacing-icon-page: 1.5rem;
+  --spacing-sidebar: 15rem;
+  --spacing-sidebar-collapsed: 3.5rem;
+  --spacing-top-bar: 3rem;
+
+  /* Constrained widths (DESIGN §3.3) */
+  --container-form: 40rem;
+  --container-form-wide: 60rem;
+  --container-reading: 45rem;
+
+  /* Shape and elevation (DESIGN §4.5) */
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-full: 9999px;
+  --shadow-level-1: 0 2px 8px rgb(6 7 9 / 0.08);
+  --shadow-level-2: 0 8px 24px rgb(6 7 9 / 0.12);
+  --shadow-level-3: 0 12px 32px rgb(6 7 9 / 0.16);
+}
