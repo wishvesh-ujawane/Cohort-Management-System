@@ -48,7 +48,7 @@ export function TextField({
           "read-only:border-border-default read-only:bg-surface-subtle",
           "disabled:cursor-not-allowed disabled:border-border-default disabled:bg-surface-subtle disabled:text-text-disabled",
           "aria-invalid:border-status-failed-fg",
-          "pointer-coarse:h-control-touch",
+          "pointer-coarse:h-control-touch pointer-coarse:text-input-touch",
           className,
         )}
         {...props}
